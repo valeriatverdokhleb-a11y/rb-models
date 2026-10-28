@@ -37,7 +37,7 @@ const RAL=[['9005','чёрный'],['6003','оливковый'],['7038','ага
 const OTHER='другой RAL…';
 const fill=(el,list,def,lab)=>{const v=el.value;el.innerHTML=list.map(x=>`<option value="${x}">${lab?lab(x):x}</option>`).join('');if(list.includes(v))el.value=v;else if(def)el.value=def};
 const ralOpts=RAL.map(r=>`RAL ${r[0]} · ${r[2]}`).concat(OTHER);
-['chRal','tbRal','topRal'].forEach(id=>fill($(id),ralOpts));
+['chRal','tbRal','topRal'].forEach(id=>fill($(id),ralOpts,id==='topRal'?null:'RAL 3011 · коричнево-красный'));   // 28.10 (Лера): каркас по умолчанию — RAL 3011
 const muted=(h,l)=>{const L=14+l*.72,S=34*(1-Math.abs(l-50)/80);return `hsl(${h} ${S.toFixed(0)}% ${L.toFixed(0)}%)`};
 const fabTrack=()=>{const h=+$('fabH').value,l=+$('fabL').value;
 $('fabH').style.background=`linear-gradient(90deg,${[0,60,120,180,240,300,359].map(x=>muted(x,l)).join(',')})`;
